@@ -1,0 +1,54 @@
+# Environment files and local credentials
+.env
+.env.*
+!.env.example
+*.local
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Python bytecode, caches, virtual environments, and test output
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local databases and runtime telemetry
+*.db
+*.sqlite
+*.sqlite3
+/data/*
+!/data/.gitkeep
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+
+# Local editor and operating-system files
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local project artifacts
+/Final PPT.pptx
+/project_tree.txt

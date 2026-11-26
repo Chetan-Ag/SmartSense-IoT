@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="SmartSense AI-powered smart room monitoring dashboard"
+    >
+
+    <title>SmartSense Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+
+<body>
+
+    <div class="app">
+
+        <!-- ================================================= -->
+        <!-- SIDEBAR -->
+        <!-- ================================================= -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    S
+                </div>
+
+                <div class="brand-text">
+
+                    <h1>
+                        SmartSense
+                    </h1>
+
+                    <p>
+                        Smart Room AI
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="navigation">
+
+                <button
+                    class="nav-item active"
+                    data-section="overview"
+                    type="button"
+                >
+
+                    <span class="nav-icon">
+                        ⌂
+                    </span>
+
+                    <span>
+                        Overview
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="sensors"
+                    type="button"
+                >
+
+                    <span class="nav-icon">
+                        ◉
+                    </span>
+
+                    <span>
+                        Sensors
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="ai"
+                    type="button"
+                >
+
+                    <span class="nav-icon">
+                        ✦
+                    </span>
+
+                    <span>
+                        AI &amp; Safety
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="events"
+                    type="button"
+                >
+
+                    <span class="nav-icon">
+                        ◫
+                    </span>
+
+                    <span>
+                        Events
+                    </span>
+
+                </button>
+
+            </nav>
+
+
+            <!-- SYSTEM STATUS -->
+
+            <div class="sidebar-status">
+
+                <div class="status-indicator">
+                </div>
+
+                <div class="status-information">
+
+                    <strong>
+                        System Status
+                    </strong>
+
+                    <span id="backendStatus">
+                        Connecting...
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-footer">
+
+                <span>
+                    IoT + AI Prototype
+                </span>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================================================= -->
+        <!-- MAIN -->
+        <!-- ================================================= -->
+
+        <main class="main-content">
+
+
+            <!-- ================================================= -->
+            <!-- TOP BAR -->
+            <!-- ================================================= -->
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+
+                    <p class="eyebrow">
+                        SMART ROOM MONITORING
+                    </p>
+
+                    <h2>
+                        Dashboard
+                    </h2>
+
+                    <p class="topbar-description">
+                        Real-time environmental, electrical and AI monitoring
+                    </p>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <div class="last-update">
+
+                        <span class="update-label">
+                            LAST UPDATE
+                        </span>
+
+                        <span id="lastUpdated">
+                            --
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        id="refreshButton"
+                        class="refresh-button"
+                        type="button"
+                    >
+
+                        <span>
+                            ↻
+                        </span>
+
+                        Refresh
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================================================= -->
+            <!-- OVERVIEW -->
+            <!-- ================================================= -->
+
+            <section
+                id="overview"
+                class="dashboard-section active"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h3>
+                            Environment Overview
+                        </h3>
+
+                        <p>
+                            Current SmartSense sensor readings
+                        </p>
+
+                    </div>
+
+
+                    <div class="live-indicator">
+
+                        <span>
+                        </span>
+
+                        LIVE
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- SENSOR CARDS -->
+                <!-- ================================================= -->
+
+                <div class="sensor-grid">
+
+
+                    <!-- TEMPERATURE -->
+
+                    <article class="sensor-card">
+
+                        <div class="sensor-card-header">
+
+                            <div>
+                                Temperature
+                            </div>
+
+                            <div class="sensor-icon">
+                                °C
+                            </div>
+
+                        </div>
+
+
+                        <div class="sensor-main-value">
+
+                            <span id="temperature">
+                                --
+                            </span>
+
+                            <small>
+                                °C
+                            </small>
+
+                        </div>
+
+
+                        <div class="sensor-card-footer">
+
+                            <span>
+                                Room temperature
+                            </span>
+
+                            <span
+                                id="temperatureStatus"
+                                class="mini-status normal"
+                            >
+                                --
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- HUMIDITY -->
+
+                    <article class="sensor-card">
+
+                        <div class="sensor-card-header">
+
+                            <div>
+                                Humidity
+                            </div>
+
+                            <div class="sensor-icon">
+                                %
+                            </div>
+
+                        </div>
+
+
+                        <div class="sensor-main-value">
+
+                            <span id="humidity">
+                                --
+                            </span>
+
+                            <small>
+                                %
+                            </small>
+
+                        </div>
+
+
+                        <div class="sensor-card-footer">
+
+                            <span>
+                                Relative humidity
+                            </span>
+
+                            <span
+                                id="humidityStatus"
+                                class="mini-status normal"
+                            >
+                                --
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- MOTION -->
+
+                    <article class="sensor-card">
+
+                        <div class="sensor-card-header">
+
+                            <div>
+                                Motion
+                            </div>
+
+                            <div class="sensor-icon">
+                                ◉
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="motion"
+                            class="sensor-main-value text-value"
+                        >
+                            --
+                        </div>
+
+
+                        <div class="sensor-card-footer">
+
+                            <span>
+                                PIR sensor
+                            </span>
+
+                            <span
+                                id="motionStatus"
+                                class="mini-status normal"
+                            >
+                                --
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- LIGHT -->
+
+                    <article class="sensor-card">
+
+                        <div class="sensor-card-header">
+
+                            <div>
+                                Light
+                            </div>
+
+                            <div class="sensor-icon">
+                                ☼
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="light"
+                            class="sensor-main-value"
+                        >
+                            --
+                        </div>
+
+
+                        <div class="sensor-card-footer">
+
+                            <span>
+                                Raw sensor value
+                            </span>
+
+                            <span
+                                id="lightStatus"
+                                class="mini-status normal"
+                            >
+                                --
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- GAS -->
+
+                    <article class="sensor-card">
+
+                        <div class="sensor-card-header">
+
+                            <div>
+                                Gas
+                            </div>
+
+                            <div class="sensor-icon">
+                                G
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="gas"
+                            class="sensor-main-value"
+                        >
+                            --
+                        </div>
+
+
+                        <div class="sensor-card-footer">
+
+                            <span>
+                                Raw sensor value
+                            </span>
+
+                            <span
+                                id="gasStatus"
+                                class="mini-status normal"
+                            >
+                                --
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- CURRENT -->
+
+                    <article class="sensor-card">
+
+                        <div class="sensor-card-header">
+
+                            <div>
+                                Current
+                            </div>
+
+                            <div class="sensor-icon">
+                                A
+                            </div>
+
+                        </div>
+
+
+                        <div class="sensor-main-value">
+
+                            <span id="current">
+                                --
+                            </span>
+
+                            <small>
+                                A
+                            </small>
+
+                        </div>
+
+
+                        <div class="sensor-card-footer">
+
+                            <span>
+                                Electrical current
+                            </span>
+
+                            <span
+                                id="currentStatus"
+                                class="mini-status normal"
+                            >
+                                --
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- POWER -->
+
+                    <article class="sensor-card">
+
+                        <div class="sensor-card-header">
+
+                            <div>
+                                Power
+                            </div>
+
+                            <div class="sensor-icon">
+                                W
+                            </div>
+
+                        </div>
+
+
+                        <div class="sensor-main-value">
+
+                            <span id="power">
+                                --
+                            </span>
+
+                            <small>
+                                W
+                            </small>
+
+                        </div>
+
+
+                        <div class="sensor-card-footer">
+
+                            <span>
+                                Estimated consumption
+                            </span>
+
+                            <span
+                                id="powerStatus"
+                                class="mini-status normal"
+                            >
+                                --
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- AI + SAFETY -->
+                <!-- ================================================= -->
+
+                <div class="two-column">
+
+
+                    <!-- AI -->
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <p class="panel-label">
+                                    AI ANALYSIS
+                                </p>
+
+                                <h3>
+                                    Environmental Intelligence
+                                </h3>
+
+                            </div>
+
+
+                            <span
+                                id="aiStateBadge"
+                                class="status-badge normal"
+                            >
+                                --
+                            </span>
+
+                        </div>
+
+
+                        <div class="ai-summary-grid">
+
+                            <div class="summary-box">
+
+                                <span>
+                                    Risk Level
+                                </span>
+
+                                <strong id="aiRisk">
+                                    --
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-box">
+
+                                <span>
+                                    Recommendation
+                                </span>
+
+                                <strong id="aiRecommendation">
+                                    --
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="reason-box">
+
+                            <div class="reason-title">
+                                AI Reason
+                            </div>
+
+                            <p id="aiReason">
+                                Waiting for AI data...
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SAFETY -->
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <p class="panel-label">
+                                    SAFETY ENGINE
+                                </p>
+
+                                <h3>
+                                    Final Safety Decision
+                                </h3>
+
+                            </div>
+
+
+                            <span
+                                id="safetyBadge"
+                                class="status-badge safe"
+                            >
+                                --
+                            </span>
+
+                        </div>
+
+
+                        <div class="decision-grid">
+
+                            <div class="summary-box">
+
+                                <span>
+                                    Action
+                                </span>
+
+                                <strong id="decisionAction">
+                                    --
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-box">
+
+                                <span>
+                                    Source
+                                </span>
+
+                                <strong id="decisionSource">
+                                    --
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="reason-box">
+
+                            <div class="reason-title">
+                                Decision Reason
+                            </div>
+
+                            <p id="decisionReason">
+                                Waiting for decision data...
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- PIPELINE -->
+                <!-- ================================================= -->
+
+                <section class="pipeline-section">
+
+                    <div class="section-heading compact">
+
+                        <div>
+
+                            <p class="panel-label">
+                                SMARTSENSE PIPELINE
+                            </p>
+
+                            <h3>
+                                Data Processing Flow
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pipeline">
+
+                        <div class="pipeline-node">
+
+                            <div class="pipeline-icon">
+                                S
+                            </div>
+
+                            <strong>
+                                Sensors
+                            </strong>
+
+                        </div>
+
+
+                        <div class="pipeline-arrow">
+                            →
+                        </div>
+
+
+                        <div class="pipeline-node">
+
+                            <div class="pipeline-icon">
+                                E
+                            </div>
+
+                            <strong>
+                                ESP32
+                            </strong>
+
+                        </div>
+
+
+                        <div class="pipeline-arrow">
+                            →
+                        </div>
+
+
+                        <div class="pipeline-node">
+
+                            <div class="pipeline-icon">
+                                M
+                            </div>
+
+                            <strong>
+                                MQTT
+                            </strong>
+
+                        </div>
+
+
+                        <div class="pipeline-arrow">
+                            →
+                        </div>
+
+
+                        <div class="pipeline-node">
+
+                            <div class="pipeline-icon">
+                                AI
+                            </div>
+
+                            <strong>
+                                AI + Safety
+                            </strong>
+
+                        </div>
+
+
+                        <div class="pipeline-arrow">
+                            →
+                        </div>
+
+
+                        <div class="pipeline-node">
+
+                            <div class="pipeline-icon">
+                                DB
+                            </div>
+
+                            <strong>
+                                Database
+                            </strong>
+
+                        </div>
+
+
+                        <div class="pipeline-arrow">
+                            →
+                        </div>
+
+
+                        <div class="pipeline-node">
+
+                            <div class="pipeline-icon">
+                                API
+                            </div>
+
+                            <strong>
+                                FastAPI
+                            </strong>
+
+                        </div>
+
+
+                        <div class="pipeline-arrow">
+                            →
+                        </div>
+
+
+                        <div class="pipeline-node">
+
+                            <div class="pipeline-icon">
+                                W
+                            </div>
+
+                            <strong>
+                                Dashboard
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- SENSORS SECTION -->
+            <!-- ================================================= -->
+
+            <section
+                id="sensors"
+                class="dashboard-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h3>
+                            Sensor Data
+                        </h3>
+
+                        <p>
+                            Latest readings received by SmartSense
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <p class="panel-label">
+                                SENSOR HISTORY
+                            </p>
+
+                            <h3>
+                                Recent Measurements
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Timestamp
+                                    </th>
+
+                                    <th>
+                                        Temperature
+                                    </th>
+
+                                    <th>
+                                        Humidity
+                                    </th>
+
+                                    <th>
+                                        Motion
+                                    </th>
+
+                                    <th>
+                                        Light
+                                    </th>
+
+                                    <th>
+                                        Gas
+                                    </th>
+
+                                    <th>
+                                        Current
+                                    </th>
+
+                                    <th>
+                                        Power
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="sensorTable">
+
+                                <tr>
+
+                                    <td
+                                        colspan="8"
+                                        class="empty-state"
+                                    >
+                                        Loading sensor history...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- AI & SAFETY SECTION -->
+            <!-- ================================================= -->
+
+            <section
+                id="ai"
+                class="dashboard-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h3>
+                            AI &amp; Safety
+                        </h3>
+
+                        <p>
+                            Intelligent analysis and independent safety evaluation
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="two-column">
+
+
+                    <!-- AI ANALYSIS -->
+
+                    <article class="panel large-panel">
+
+                        <p class="panel-label">
+                            AI ANALYSIS
+                        </p>
+
+
+                        <div
+                            id="aiStateLarge"
+                            class="large-status normal-text"
+                        >
+                            --
+                        </div>
+
+
+                        <div class="ai-summary-grid">
+
+                            <div class="summary-box">
+
+                                <span>
+                                    Risk
+                                </span>
+
+                                <strong id="aiRiskLarge">
+                                    --
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-box">
+
+                                <span>
+                                    Recommendation
+                                </span>
+
+                                <strong id="aiRecommendationLarge">
+                                    --
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="reason-box">
+
+                            <div class="reason-title">
+                                AI Reason
+                            </div>
+
+                            <p id="aiReasonLarge">
+                                --
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SAFETY -->
+
+                    <article class="panel large-panel">
+
+                        <p class="panel-label">
+                            SAFETY ENGINE
+                        </p>
+
+
+                        <div
+                            id="decisionLarge"
+                            class="large-status safe-text"
+                        >
+                            --
+                        </div>
+
+
+                        <div class="ai-summary-grid">
+
+                            <div class="summary-box">
+
+                                <span>
+                                    Risk
+                                </span>
+
+                                <strong id="decisionRiskLarge">
+                                    --
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-box">
+
+                                <span>
+                                    Source
+                                </span>
+
+                                <strong id="decisionSourceLarge">
+                                    --
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="reason-box">
+
+                            <div class="reason-title">
+                                Decision Reason
+                            </div>
+
+                            <p id="decisionReasonLarge">
+                                --
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- SAFETY PRIORITY -->
+
+                <div class="safety-priority">
+
+                    <div class="priority-icon">
+                        !
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            SAFETY PRIORITY
+                        </strong>
+
+                        <h3>
+                            Safety Engine overrides unsafe AI recommendations
+                        </h3>
+
+                        <p>
+                            AI provides environmental interpretation and
+                            recommendations. The independent safety engine
+                            evaluates critical conditions before any final
+                            action is determined.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- EVENTS SECTION -->
+            <!-- ================================================= -->
+
+            <section
+                id="events"
+                class="dashboard-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h3>
+                            System Events
+                        </h3>
+
+                        <p>
+                            Safety events, actuator actions and system activity
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <p class="panel-label">
+                                EVENT LOG
+                            </p>
+
+                            <h3>
+                                Recent Events
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="eventsList"
+                        class="events-list"
+                    >
+
+                        <div class="empty-state">
+                            Loading events...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- FOOTER -->
+            <!-- ================================================= -->
+
+            <footer class="footer">
+
+                <span>
+                    SmartSense
+                </span>
+
+                <span>
+                    •
+                </span>
+
+                <span>
+                    AI-Powered Smart Room Monitoring
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================================= -->
+
+    <script
+        src="app.js"
+        defer
+    ></script>
+
+</body>
+
+</html>
